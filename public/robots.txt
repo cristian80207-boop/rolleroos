@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rolleromagazine.rolleroassets.com/sitemap.xml
+Sitemap: https://www.rolleroassets.com/site-sitemap.xml

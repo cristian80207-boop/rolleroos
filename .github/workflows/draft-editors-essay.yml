@@ -1,0 +1,104 @@
+name: Draft Editor's Essay on PR Comment
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+jobs:
+  handle-essay-command:
+    # Only run on Pull Requests for repository owners/members/collaborators
+    if: >-
+      github.event.issue.pull_request &&
+      (startsWith(github.event.comment.body, '/essay ') || startsWith(github.event.comment.body, '/approve')) &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Determine PR branch and command type
+        id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT: ${{ github.event.comment.body }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          BRANCH=$(gh pr view "$PR_NUMBER" --repo "${{ github.repository }}" --json headRefName -q .headRefName)
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          if [[ "$COMMENT" == /approve* ]]; then
+            echo "mode=approve" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=essay" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout PR branch
+        if: steps.meta.outputs.mode == 'essay'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.branch }}
+          token: ${{ github.token }}
+
+      - name: Setup Node.js
+        if: steps.meta.outputs.mode == 'essay'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        if: steps.meta.outputs.mode == 'essay'
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Write Editor's Essay in founder's voice
+        if: steps.meta.outputs.mode == 'essay'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: npx --yes tsx scripts/draft-editors-essay.ts
+
+      - name: Verify build and lint pass
+        if: steps.meta.outputs.mode == 'essay'
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Commit updated essay to PR branch
+        if: steps.meta.outputs.mode == 'essay'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/generatedWeeklyIssues.json
+          git commit -m "Add AI-drafted Editor's Essay (requested via PR comment)" || echo "No changes to commit"
+          git push
+
+      - name: Post drafted essay back on the PR
+        if: steps.meta.outputs.mode == 'essay'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --repo "${{ github.repository }}" --body-file essay-reply-comment.md
+
+      - name: Check if auto-publish was requested
+        id: pub
+        if: steps.meta.outputs.mode == 'essay'
+        run: |
+          if [ -f auto-publish-flag.txt ] && [ "$(tr -d '[:space:]' < auto-publish-flag.txt)" = "true" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mark PR ready & merge live on /approve or "/essay N publish"
+        if: steps.meta.outputs.mode == 'approve' || steps.pub.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh pr ready "$PR_NUMBER" --repo "${{ github.repository }}" || true
+          gh pr merge "$PR_NUMBER" --repo "${{ github.repository }}" --merge --delete-branch
+          gh workflow run deploy-rolleroos.yml --repo "${{ github.repository }}" --ref main || true
+          gh pr comment "$PR_NUMBER" --repo "${{ github.repository }}" --body "✅ Approved & merged! Firebase Hosting deploy has been triggered for https://rolleromagazine.rolleroassets.com."

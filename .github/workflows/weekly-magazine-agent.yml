@@ -1,0 +1,117 @@
+name: Weekly Rollero Magazine AI Agent
+
+on:
+  schedule:
+    # Every Monday at 14:00 UTC (7:00 AM MST / 8:00 AM MDT in Denver)
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft-weekly-issue:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify GEMINI_API_KEY secret is configured
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Missing GitHub Secret GEMINI_API_KEY. Add it under GitHub Repo Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Generate draft weekly issue & Denver weather dispatch
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npx --yes tsx scripts/generate-weekly-issue.ts
+
+      - name: Verify generated issue builds and lints cleanly
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Set issue date stamp
+        id: stamp
+        run: |
+          if [ -f weekly-issue-date.txt ]; then
+            echo "date=$(tr -d '[:space:]' < weekly-issue-date.txt)" >> "$GITHUB_OUTPUT"
+          else
+            echo "date=$(TZ=America/Denver date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open Draft Pull Request for Editor's Essay & Approval
+        id: cpr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: weekly-issue/${{ steps.stamp.outputs.date }}
+          delete-branch: true
+          draft: true
+          add-paths: src/data/generatedWeeklyIssues.json
+          commit-message: 'Draft Rollero Magazine weekly issue (${{ steps.stamp.outputs.date }})'
+          title: 'Rollero Magazine Draft — Week of ${{ steps.stamp.outputs.date }} (Add Editor''s Essay)'
+          body-path: weekly-draft-summary.md
+          labels: weekly-magazine
+
+      - name: Send optional approval email via Resend
+        if: steps.cpr.outputs.pull-request-url != ''
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM_EMAIL: ${{ secrets.RESEND_FROM_EMAIL }}
+          EDITOR_EMAIL: ${{ vars.EDITOR_EMAIL || 'cristian80207@gmail.com' }}
+          PR_URL: ${{ steps.cpr.outputs.pull-request-url }}
+          ISSUE_DATE: ${{ steps.stamp.outputs.date }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ]; then
+            echo "RESEND_API_KEY not set — relying on GitHub's built-in PR notification email."
+            exit 0
+          fi
+          node -e '
+            const fs = require("fs");
+            const summary = fs.readFileSync("weekly-draft-summary.md", "utf8");
+            const prUrl = process.env.PR_URL;
+            const to = process.env.EDITOR_EMAIL;
+            const from = process.env.RESEND_FROM_EMAIL || "Rollero Magazine <onboarding@resend.dev>";
+            const html = `
+              <div style="font-family:Georgia,serif;color:#171D18;max-width:640px;line-height:1.6;">
+                <h2>Rollero Magazine Draft Ready (${process.env.ISSUE_DATE})</h2>
+                <p>Your weekly AI news draft and Denver weather dispatch are ready for your <strong>Editor\u0027s Essay</strong> and approval.</p>
+                <p><a href="${prUrl}" style="display:inline-block;padding:10px 18px;background:#14532D;color:#fff;text-decoration:none;font-family:sans-serif;font-size:14px;">Open Draft Pull Request</a></p>
+                <hr style="border:none;border-top:1px solid #D9E0D5;margin:20px 0;" />
+                <pre style="white-space:pre-wrap;font-family:system-ui,sans-serif;font-size:13px;">${summary.replace(/</g, "&lt;")}</pre>
+              </div>`;
+            fetch("https://api.resend.com/emails", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                from,
+                to: [to],
+                subject: `[Approval Needed] Rollero Magazine Draft — ${process.env.ISSUE_DATE}`,
+                html,
+                text: `Review & add Editor\u0027s Essay: ${prUrl}\n\n${summary}`,
+              }),
+            }).then(async (r) => {
+              if (!r.ok) {
+                console.error("Resend error:", r.status, await r.text());
+                process.exit(1);
+              }
+              console.log("Approval email sent to", to);
+            });
+          '
