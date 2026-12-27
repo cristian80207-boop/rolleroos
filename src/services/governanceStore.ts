@@ -251,7 +251,7 @@ function buildInitialOverseenAssets(workspace: GovernanceWorkspace): OverseenAss
       connectionStatus: 'Connected',
       environment: 'Production',
       repositoryUrl: ROLLERO_NEWS_REPO_URL,
-      productionUrl: 'https://rolleromagazine.rolleroassets.com',
+      productionUrl: 'https://www.rolleroassets.com/rollero-magazine',
       firebaseProjectId: 'rolleroos',
       overseenModules: ROLLERO_NEWS_SUBMODULES.map((m) => m.id),
       clientOnboardingEnabled: true,

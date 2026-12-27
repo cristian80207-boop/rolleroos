@@ -908,7 +908,7 @@ export function OnboardingAndAssetsModule({
                   maxLength={300}
                   value={productionUrl}
                   onChange={(e) => setProductionUrl(e.target.value)}
-                  placeholder="https://daviecosystem.rolleroassets.com"
+                  placeholder="https://www.rolleroassets.com/davi-ecosystem"
                   className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-md"
                 />
               </div>

@@ -42,20 +42,20 @@ interface DeveloperHubModuleProps {
 const SANDBOX_STORAGE_KEY = 'rollero_dev_sandbox_notes_v1';
 
 const HOSTING_SITES = [
-  { label: 'Main Website', url: 'https://www.rolleroassets.com', site: 'rolleroassets' },
-  { label: 'Rollero Magazine', url: 'https://rolleromagazine.rolleroassets.com', site: 'rolleromagazine' },
-  { label: 'Davi Portfolio Ecosystem', url: 'https://daviecosystem.rolleroassets.com', site: 'daviecosystem' },
-  { label: 'OmniFlow AI Studio', url: 'https://omniflow.rolleroassets.com', site: 'omniflow' },
-  { label: 'Relay Studio', url: 'https://relaystudio.rolleroassets.com', site: 'relaystudio' },
-  { label: 'Rollero OS Portal', url: 'https://rolleroos.rolleroassets.com', site: 'rolleroos' },
+  { label: 'Main Website', url: 'https://www.rolleroassets.com', site: 'rolleroos' },
+  { label: 'Rollero Magazine', url: 'https://www.rolleroassets.com/rollero-magazine', site: 'rolleroos' },
+  { label: 'Davi Portfolio Ecosystem', url: 'https://www.rolleroassets.com/davi-ecosystem', site: 'rolleroos' },
+  { label: 'OmniFlow AI Studio', url: 'https://www.rolleroassets.com/omni-flow', site: 'rolleroos' },
+  { label: 'Relay Studio', url: 'https://www.rolleroassets.com/relay-studio', site: 'rolleroos' },
+  { label: 'Rollero OS Portal', url: 'https://www.rolleroassets.com/rollero-os', site: 'rolleroos' },
 ];
 
 const REPO_WORKFLOWS = [
   {
-    name: 'Deploy All 5 Hosting Sites',
+    name: 'Deploy ROLLERO Assets Website',
     file: 'deploy-rolleroos.yml',
     url: 'https://github.com/Rollero-Assets-LLc/Rollero-OS/actions/workflows/deploy-rolleroos.yml',
-    note: 'Builds & deploys production Vite bundles to Firebase Hosting.',
+    note: 'Builds & deploys www.rolleroassets.com to Firebase Hosting (rolleroos).',
   },
   {
     name: 'Weekly Magazine Draft Agent',
@@ -395,7 +395,7 @@ export function DeveloperHubModule({
                 CI/CD Workflows &amp; Hosting Targets
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Trigger deploys, inspect PRs, and verify all 6 live domains.
+                Trigger deploys, inspect PRs, and open all routes on www.rolleroassets.com.
               </p>
             </div>
 
@@ -420,7 +420,7 @@ export function DeveloperHubModule({
 
             <div className="pt-2 border-t border-slate-200 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500 uppercase tracking-wide">
-                <span>Live Domains (rolleroos)</span>
+                <span>Live URLs (www.rolleroassets.com)</span>
                 <div className="flex items-center gap-3 normal-case tracking-normal">
                   <a
                     href="https://console.firebase.google.com/project/rolleroos/hosting/sites"

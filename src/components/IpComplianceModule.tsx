@@ -207,15 +207,16 @@ export function IpComplianceModule({
       <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200">
           <div className="text-xs font-medium text-blue-700">
-            5 Firebase Hosting Sites · Project {FIREBASE_PROJECT_ID}
+            Firebase Hosting Site · Project {FIREBASE_PROJECT_ID}
           </div>
           <h3 className="font-display text-base font-semibold text-slate-900 mt-1">
-            Hosting Targets &amp; Local Folder Deploy Links
+            Hosting Target &amp; Domain Setup
           </h3>
           <p className="text-xs text-slate-600 mt-0.5">
-            Each local project folder deploys into its dedicated site under{' '}
-            <span className="font-mono">{FIREBASE_PROJECT_ID}</span> using{' '}
-            <span className="font-mono">firebase deploy --only hosting:&lt;site-id&gt;</span>.
+            All products deploy together as a single site under{' '}
+            <span className="font-mono">{FIREBASE_PROJECT_ID}</span> (
+            <span className="font-mono">www.rolleroassets.com</span>) using{' '}
+            <span className="font-mono">firebase deploy --only hosting:rolleroos</span>.
           </p>
         </div>
 

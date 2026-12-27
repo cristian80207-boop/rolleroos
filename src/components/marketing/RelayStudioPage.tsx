@@ -36,7 +36,7 @@ export function RelayStudioPage({ onNavigatePage, onOpenPortal }: RelayStudioPag
             <div>
               <div className="text-xs font-medium text-blue-700 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>ENT-003 · Relay Studio (HivePilot) · relaystudio.rolleroassets.com</span>
+                <span>ENT-003 · Relay Studio (HivePilot) · www.rolleroassets.com/relay-studio</span>
               </div>
               <h1
                 className="font-display font-bold tracking-tight text-slate-900 mt-3 text-balance"

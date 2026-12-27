@@ -106,14 +106,15 @@ test('isRollereoCustomDomain, page helpers, and 5-site rolleroos registry cover 
   assert.equal(isRollereoCustomDomain('fake-rolleroassets.com'), false);
 
   assert.equal(FIREBASE_PROJECT_ID, 'rolleroos');
-  assert.equal(FIREBASE_HOSTING_SITES.length, 5);
+  assert.equal(FIREBASE_HOSTING_SITES.length, 1);
+  assert.equal(FIREBASE_HOSTING_SITES[0].customDomain, 'www.rolleroassets.com');
   assert.equal(DOMAIN_REGISTRY_LIST.length, 6);
   assert.equal(getPortalProjectFromPage('overview'), null);
   assert.equal(getPortalProjectFromPage('omni-flow'), 'omni-flow');
   assert.equal(getPortalProjectFromPage('relay-studio'), 'relay-studio');
   assert.equal(
     getProjectDomainConfigForPage('rollero-news').hostname,
-    'rolleromagazine.rolleroassets.com'
+    'www.rolleroassets.com'
   );
 
   assert.equal(resolveDomainContext('davi-ecosystem.rolleroassets.com', '').routeId, 'davi-ecosystem');

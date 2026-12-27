@@ -639,7 +639,7 @@ export function SalesMarketingModule({
               {[
                 {
                   label: 'Google Search Console — rolleroassets.com',
-                  detail: 'Live search clicks, impressions, queries & sitemaps across all subdomains.',
+                  detail: 'Live search clicks, impressions, queries & sitemaps for www.rolleroassets.com.',
                   url: 'https://search.google.com/search-console',
                 },
                 {
@@ -650,7 +650,7 @@ export function SalesMarketingModule({
                 {
                   label: 'Rollero Magazine Live Edition',
                   detail: 'Check public weekly issue landing page & SEO rendering.',
-                  url: 'https://rolleromagazine.rolleroassets.com',
+                  url: 'https://www.rolleroassets.com/rollero-magazine',
                 },
               ].map((link) => (
                 <a

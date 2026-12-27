@@ -138,12 +138,10 @@ export function PublicSiteShell({
             <div className="text-xs text-slate-500 mt-1">
               Applied AI Process Automation &amp; Enterprise Operating Software · www.rolleroassets.com ·{' '}
               <a
-                href="https://rolleromagazine.rolleroassets.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://www.rolleroassets.com/rollero-magazine"
                 className="text-slate-700 hover:text-blue-700 underline underline-offset-2"
               >
-                rolleromagazine.rolleroassets.com
+                www.rolleroassets.com/rollero-magazine
               </a>
               {' · '}
               <a

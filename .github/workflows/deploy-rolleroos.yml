@@ -1,4 +1,4 @@
-name: Deploy Rollero OS (5 Sites) to Firebase Hosting
+name: Deploy ROLLERO Assets to Firebase Hosting
 
 on:
   push:
@@ -55,8 +55,8 @@ jobs:
           npm install --legacy-peer-deps --no-audit --no-fund
           npm run build
 
-      - name: Deploy all 5 Hosting sites to rolleroos
-        run: npx --yes firebase-tools deploy --only hosting --project rolleroos --non-interactive
+      - name: Deploy rolleroos Hosting site (www.rolleroassets.com)
+        run: npx --yes firebase-tools deploy --only hosting:rolleroos --project rolleroos --non-interactive
 
       - name: Deploy Firestore security rules to rolleroos (if database exists)
         run: |

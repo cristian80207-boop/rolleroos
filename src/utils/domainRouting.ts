@@ -57,47 +57,12 @@ export const FIREBASE_HOSTING_SITES: FirebaseHostingSiteEntry[] = [
   {
     siteId: 'rolleroos',
     defaultDomain: 'rolleroos.web.app',
-    customDomain: 'www.rolleroassets.com / rolleroos.rolleroassets.com',
-    projectName: 'Rollero OS & ROLLERO Assets',
+    customDomain: 'www.rolleroassets.com',
+    projectName: 'ROLLERO Assets (All Products & Rollero OS)',
     deployTarget: 'rolleroos',
-    marketingPage: 'rollero-os',
-    notes: 'Primary Rollero OS governance app & www landing host.',
-  },
-  {
-    siteId: 'rollero-magazine',
-    defaultDomain: 'rollero-magazine.web.app',
-    customDomain: 'rolleromagazine.rolleroassets.com',
-    projectName: 'Rollero Magazine',
-    deployTarget: 'rollero-magazine',
-    marketingPage: 'rollero-news',
-    notes: 'Free public publication + editorial & subscriber sign-in portal.',
-  },
-  {
-    siteId: 'davi-portfolio-ecosystem',
-    defaultDomain: 'davi-portfolio-ecosystem.web.app',
-    customDomain: 'daviecosystem.rolleroassets.com',
-    projectName: 'Davi Portfolio Ecosystem',
-    deployTarget: 'davi-portfolio-ecosystem',
-    marketingPage: 'davi-ecosystem',
-    notes: 'AI property operations software & client workspace portal.',
-  },
-  {
-    siteId: 'omni-flow',
-    defaultDomain: 'omni-flow.web.app',
-    customDomain: 'omniflow.rolleroassets.com',
-    projectName: 'OmniFlow AI Studio',
-    deployTarget: 'omni-flow',
-    marketingPage: 'omni-flow',
-    notes: 'Legacy data analyzer, mirrored GUI builder, and industry compliance RAG automation under Rollero OS.',
-  },
-  {
-    siteId: 'relay-studio',
-    defaultDomain: 'relay-studio.web.app',
-    customDomain: 'relaystudio.rolleroassets.com',
-    projectName: 'Relay Studio (HivePilot)',
-    deployTarget: 'relay-studio',
-    marketingPage: 'relay-studio',
-    notes: 'Autonomous AI social media strategy & publishing workspace under Rollero OS.',
+    marketingPage: 'overview',
+    notes:
+      'Single Firebase Hosting site serving www.rolleroassets.com and all product paths (/rollero-magazine, /davi-ecosystem, /omni-flow, /relay-studio, /rollero-os).',
   },
 ];
 
@@ -121,7 +86,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
   'rollero-news': {
     id: 'rollero-news',
     label: 'Rollero Magazine',
-    hostname: 'rolleromagazine.rolleroassets.com',
+    hostname: 'www.rolleroassets.com',
     aliases: [
       'rolleromagazine.rolleroassets.com',
       'rollero-magazine.rolleroassets.com',
@@ -135,7 +100,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
     marketingPage: 'rollero-news',
     portalModule: 'rollero-news',
     preferredAssetId: ROLLERO_NEWS_ASSET_ID_CONST,
-    pageTitle: 'Rollero Magazine | rolleromagazine.rolleroassets.com',
+    pageTitle: 'Rollero Magazine | www.rolleroassets.com/rollero-magazine',
     softwareTitle: 'Rollero Magazine Software',
     clientSoftwareTitle: 'Rollero Magazine Editorial & Subscriber Portal',
     softwareDescription:
@@ -146,7 +111,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
   'davi-ecosystem': {
     id: 'davi-ecosystem',
     label: 'Davi Portfolio Ecosystem',
-    hostname: 'daviecosystem.rolleroassets.com',
+    hostname: 'www.rolleroassets.com',
     aliases: [
       'daviportfolioecosystem.rolleroassets.com',
       'davi-portfolio-ecosystem.rolleroassets.com',
@@ -160,7 +125,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
     marketingPage: 'davi-ecosystem',
     portalModule: 'shared-platforms',
     preferredAssetId: DAVI_ASSET_ID_CONST,
-    pageTitle: 'Davi Portfolio Ecosystem | daviecosystem.rolleroassets.com',
+    pageTitle: 'Davi Portfolio Ecosystem | www.rolleroassets.com/davi-ecosystem',
     softwareTitle: 'Davi Portfolio Ecosystem Software',
     clientSoftwareTitle: 'Davi Portfolio Ecosystem',
     softwareDescription:
@@ -171,7 +136,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
   'omni-flow': {
     id: 'omni-flow',
     label: 'OmniFlow AI Studio',
-    hostname: 'omniflow.rolleroassets.com',
+    hostname: 'www.rolleroassets.com',
     aliases: [
       'omniflow.rolleroassets.com',
       'omni-flow.rolleroassets.com',
@@ -182,7 +147,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
     marketingPage: 'omni-flow',
     portalModule: 'omni-flow',
     preferredAssetId: OMNIFLOW_ASSET_ID_CONST,
-    pageTitle: 'OmniFlow AI Studio | omniflow.rolleroassets.com',
+    pageTitle: 'OmniFlow AI Studio | www.rolleroassets.com/omni-flow',
     softwareTitle: 'OmniFlow AI Studio',
     clientSoftwareTitle: 'OmniFlow AI Studio Portal',
     softwareDescription:
@@ -193,7 +158,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
   'relay-studio': {
     id: 'relay-studio',
     label: 'Relay Studio (HivePilot)',
-    hostname: 'relaystudio.rolleroassets.com',
+    hostname: 'www.rolleroassets.com',
     aliases: [
       'relaystudio.rolleroassets.com',
       'relay-studio.rolleroassets.com',
@@ -205,7 +170,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
     marketingPage: 'relay-studio',
     portalModule: 'relay-studio',
     preferredAssetId: RELAY_STUDIO_ASSET_ID_CONST,
-    pageTitle: 'Relay Studio | relaystudio.rolleroassets.com',
+    pageTitle: 'Relay Studio | www.rolleroassets.com/relay-studio',
     softwareTitle: 'Relay Studio Software',
     clientSoftwareTitle: 'Relay Studio Social Agent Workspace',
     softwareDescription:
@@ -216,7 +181,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
   'rollero-os': {
     id: 'rollero-os',
     label: 'Rollero OS',
-    hostname: 'rolleroos.rolleroassets.com',
+    hostname: 'www.rolleroassets.com',
     aliases: [
       'rolleroos.rolleroassets.com',
       'rollero-os.rolleroassets.com',
@@ -228,7 +193,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
     querySlug: 'rolleroos',
     marketingPage: 'rollero-os',
     portalModule: 'overview',
-    pageTitle: 'Rollero OS | rolleroos.rolleroassets.com',
+    pageTitle: 'Rollero OS | www.rolleroassets.com/rollero-os',
     softwareTitle: 'Rollero OS',
     clientSoftwareTitle: 'Rollero OS Client Workspace',
     softwareDescription:

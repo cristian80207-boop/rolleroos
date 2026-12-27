@@ -101,4 +101,4 @@ jobs:
           gh pr ready "$PR_NUMBER" --repo "${{ github.repository }}" || true
           gh pr merge "$PR_NUMBER" --repo "${{ github.repository }}" --merge --delete-branch
           gh workflow run deploy-rolleroos.yml --repo "${{ github.repository }}" --ref main || true
-          gh pr comment "$PR_NUMBER" --repo "${{ github.repository }}" --body "✅ Approved & merged! Firebase Hosting deploy has been triggered for https://rolleromagazine.rolleroassets.com."
+          gh pr comment "$PR_NUMBER" --repo "${{ github.repository }}" --body "✅ Approved & merged! Firebase Hosting deploy has been triggered for https://www.rolleroassets.com/rollero-magazine."

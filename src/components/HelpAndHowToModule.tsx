@@ -102,7 +102,7 @@ const MODULE_GUIDES: ModuleGuide[] = [
     howTo: [
       'Open the Secrets & API Inventory tab to verify required variable names, rotation schedules, and direct Secret Manager links (actual secret values never live in the browser).',
       'Copy the ready-to-use .env.example template when setting up a local PC build.',
-      'Use Codebase & Hosting Links to jump directly to GitHub Actions (deploy-rolleroos.yml) and all 6 live domains.',
+      'Use Codebase & Hosting Links to jump directly to GitHub Actions (deploy-rolleroos.yml) and all routes on www.rolleroassets.com.',
       'Track feature ideas, experiments, and PR-ready notes per project inside the Build Sandbox.',
     ],
     whoUsesIt: 'Developers & Engineering Ops',

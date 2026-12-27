@@ -145,7 +145,7 @@ export const FEATURE_CAPABILITIES: FeatureCapabilityMeta[] = [
     key: 'canAccessCodeLinks',
     label: 'Codebase & Deploy Controls',
     group: 'Developer',
-    description: 'Open GitHub repos, workflow actions, PR queues, and 5-site hosting targets.',
+    description: 'Open GitHub repos, workflow actions, PR queues, and hosting targets.',
   },
   {
     key: 'canUseDevSandbox',
@@ -451,8 +451,8 @@ export const SECRETS_AND_API_REGISTRY: SecretRegistryItem[] = [
   {
     name: 'FIREBASE_SERVICE_ACCOUNT_ROLLEROOS',
     scope: 'GitHub Actions',
-    products: 'All 5 Firebase Hosting Sites',
-    purpose: 'Deploys production bundles to rolleroos hosting targets via deploy-rolleroos.yml.',
+    products: 'www.rolleroassets.com (rolleroos)',
+    purpose: 'Deploys production bundle to the rolleroos Firebase Hosting site via deploy-rolleroos.yml.',
     rotationCadence: '180 days (or Workload Identity)',
     storedIn: 'GitHub Repo Secrets (Rollero-Assets-LLc/Rollero-OS)',
     manageUrl: 'https://github.com/Rollero-Assets-LLc/Rollero-OS/settings/secrets/actions',
@@ -481,7 +481,7 @@ export const SECRETS_AND_API_REGISTRY: SecretRegistryItem[] = [
   {
     name: 'GOOGLE_SEARCH_CONSOLE_VERIFICATION',
     scope: 'Firebase Hosting',
-    products: 'rolleromagazine.rolleroassets.com · www.rolleroassets.com',
+    products: 'www.rolleroassets.com',
     purpose: 'DNS TXT verification in IONOS + static HTML verification token under /public.',
     rotationCadence: 'Permanent (do not remove)',
     storedIn: 'IONOS DNS + /public/googleffd5bbafa2466b0e.html',
@@ -556,8 +556,8 @@ export const MARKET_RESEARCH_BRIEFS: MarketResearchBrief[] = [
     competitors: ['Morning Brew Tech', 'The Information', 'Stratechery'],
     pricingNote: '100% free weekly publication — great top-of-funnel brand magnet for all paid products.',
     pitchEmailTemplate:
-      'Subject: Our free weekly AI read out of Denver\n\nHi {{Name}},\n\nIf you’re tired of breathless Palo Alto hype, we publish Rollero Magazine every week for free—19 sharp stories on AI, chips, energy, and policy written from Denver.\n\nRead this week’s edition: https://rolleromagazine.rolleroassets.com\n\nBest,\n{{Sender}}',
+      'Subject: Our free weekly AI read out of Denver\n\nHi {{Name}},\n\nIf you’re tired of breathless Palo Alto hype, we publish Rollero Magazine every week for free—19 sharp stories on AI, chips, energy, and policy written from Denver.\n\nRead this week’s edition: https://www.rolleroassets.com/rollero-magazine\n\nBest,\n{{Sender}}',
     socialPostTemplate:
-      'Fresh weekly AI news without the panic or the jargon—straight out of Denver.\n\nRead Rollero Magazine free at rolleromagazine.rolleroassets.com',
+      'Fresh weekly AI news without the panic or the jargon—straight out of Denver.\n\nRead Rollero Magazine free at www.rolleroassets.com/rollero-magazine',
   },
 ];

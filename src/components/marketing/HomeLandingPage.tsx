@@ -568,12 +568,10 @@ export function HomeLandingPage({ onNavigatePage, onOpenProjectPortal }: HomeLan
               Every week we publish 15–20 curated stories on artificial intelligence, quantum
               computing, chips, energy infrastructure, policy, and Denver weather—free to read at{' '}
               <a
-                href="https://rolleromagazine.rolleroassets.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://www.rolleroassets.com/rollero-magazine"
                 className="font-mono text-[#14532D] hover:underline underline-offset-4"
               >
-                rolleromagazine.rolleroassets.com
+                www.rolleroassets.com/rollero-magazine
               </a>
               .
             </p>

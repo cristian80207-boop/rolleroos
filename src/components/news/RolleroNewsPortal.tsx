@@ -212,11 +212,12 @@ export function RolleroNewsPortal({
 
   // Dynamic SEO metadata & Schema.org JSON-LD for Rollero Magazine and active essays
   useEffect(() => {
-    const magazineHomeUrl = 'https://rolleromagazine.rolleroassets.com/';
+    const siteOrigin = 'https://www.rolleroassets.com';
+    const magazineHomeUrl = `${siteOrigin}/rollero-magazine`;
     const defaultTitle = `Rollero Magazine — ${ISSUES[0].volumeLabel} | Weekly AI Tech`;
     const defaultDescription =
       'Free weekly digital publication from Denver covering AI technology, frontier models, chips, energy infrastructure, policy, and Front Range weather.';
-    const defaultImage = `${magazineHomeUrl}${ISSUES[0].coverImage.replace(/^\//, '')}`;
+    const defaultImage = `${siteOrigin}/${ISSUES[0].coverImage.replace(/^\//, '')}`;
 
     const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
       let el = document.querySelector<HTMLMetaElement>(selector);
@@ -233,7 +234,7 @@ export function RolleroNewsPortal({
       : defaultTitle;
     const pageDescription = activeArticle ? activeArticle.deck : defaultDescription;
     const pageImage = activeArticle?.image
-      ? `${magazineHomeUrl}${activeArticle.image.replace(/^\//, '')}`
+      ? `${siteOrigin}/${activeArticle.image.replace(/^\//, '')}`
       : defaultImage;
     const canonicalUrl =
       typeof window !== 'undefined'
@@ -1234,12 +1235,10 @@ export function RolleroNewsPortal({
             <p className="pt-1">
               <span className="text-[#6B776D]">Direct URL:</span>{' '}
               <a
-                href="https://rolleromagazine.rolleroassets.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://www.rolleroassets.com/rollero-magazine"
                 className="font-mono text-[#14532D] hover:underline underline-offset-4"
               >
-                rolleromagazine.rolleroassets.com
+                www.rolleroassets.com/rollero-magazine
               </a>
             </p>
           </div>

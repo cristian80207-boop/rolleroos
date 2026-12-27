@@ -18,18 +18,18 @@ import {
 export const CHARTER_PDF_PATH =
   '/assets/aistudio/ROLLERO_Assets_LLC_-_Master_Governance_Package_5de81d44.pdf';
 
-export const DAVI_APP_URL = 'https://daviecosystem.rolleroassets.com';
+export const DAVI_APP_URL = 'https://www.rolleroassets.com/davi-ecosystem';
 export const DAVI_REPO_URL = 'https://github.com/cristian80207-boop/Davi-Ai-Portfolio-Ecosystem';
 export const ROLLERO_NEWS_ASSET_ID = 'NEWS-001';
 export const ROLLERO_NEWS_ASSET_NAME = 'RolleroNews (Rollero Magazine)';
 export const ROLLERO_NEWS_REPO_URL = 'https://github.com/cristian80207-boop/rollero-magazine';
 export const OMNIFLOW_ASSET_ID = 'ENT-004';
 export const OMNIFLOW_ASSET_NAME = 'OmniFlow AI Studio';
-export const OMNIFLOW_APP_URL = 'https://omniflow.rolleroassets.com';
+export const OMNIFLOW_APP_URL = 'https://www.rolleroassets.com/omni-flow';
 export const OMNIFLOW_REPO_URL = 'https://github.com/cristian80207-boop/OmniFlow';
 export const RELAY_STUDIO_ASSET_ID = 'ENT-003';
 export const RELAY_STUDIO_ASSET_NAME = 'Relay Studio (HivePilot)';
-export const RELAY_STUDIO_APP_URL = 'https://relaystudio.rolleroassets.com';
+export const RELAY_STUDIO_APP_URL = 'https://www.rolleroassets.com/relay-studio';
 export const RELAY_STUDIO_REPO_URL = 'https://github.com/cristian80207-boop/RelayStudio';
 
 export interface OverseenSubmoduleSpec {
