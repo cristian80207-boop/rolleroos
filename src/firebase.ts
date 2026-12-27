@@ -22,7 +22,15 @@ export {
 };
 
 export const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+const configuredDatabaseId =
+  'firestoreDatabaseId' in firebaseConfig &&
+  typeof firebaseConfig.firestoreDatabaseId === 'string'
+    ? firebaseConfig.firestoreDatabaseId.trim()
+    : '';
+export const db =
+  configuredDatabaseId && configuredDatabaseId !== '(default)'
+    ? getFirestore(app, configuredDatabaseId)
+    : getFirestore(app);
 export const auth = getAuth(app);
 
 export enum OperationType {

@@ -518,7 +518,11 @@ export function FirebaseGovernanceProvider({ children }: { children: ReactNode }
         return;
       }
       if (code === 'auth/unauthorized-domain') {
-        setAuthError('This domain is not yet listed under Firebase Authentication → Settings → Authorized domains.');
+        const currentHost = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        const activeProject = auth.app.options.projectId || 'your Firebase project';
+        setAuthError(
+          `"${currentHost}" is not listed under Firebase Authentication → Settings → Authorized domains in project "${activeProject}".`
+        );
         return;
       }
       setAuthError(mapFirebaseAuthError(err));

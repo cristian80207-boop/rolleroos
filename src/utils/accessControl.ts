@@ -150,6 +150,13 @@ export function mapFirebaseAuthError(error: unknown): string {
   if (combined.includes('auth/invalid-email')) {
     return 'Enter a valid corporate email address.';
   }
+  if (combined.includes('auth/unauthorized-domain')) {
+    const currentHost =
+      typeof window !== 'undefined' && window.location?.hostname
+        ? window.location.hostname
+        : 'this domain';
+    return `"${currentHost}" is not listed under Firebase Authentication → Settings → Authorized domains.`;
+  }
 
   return message || 'Unable to complete authentication.';
 }

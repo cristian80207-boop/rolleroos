@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
+import { auth } from '../firebase';
 import { SECRETS_AND_API_REGISTRY } from '../data/roleFeatureAccess';
 import {
   GovernanceModuleId,
@@ -123,6 +124,7 @@ export function DeveloperHubModule({
   const [newTitle, setNewTitle] = useState('');
   const [newBody, setNewBody] = useState('');
   const [newStatus, setNewStatus] = useState<SandboxNote['status']>('Idea');
+  const activeAuthProjectId = auth.app.options.projectId || 'rolleroos';
 
   useEffect(() => {
     try {
@@ -417,9 +419,39 @@ export function DeveloperHubModule({
             </div>
 
             <div className="pt-2 border-t border-slate-200 space-y-2">
-              <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">
-                Live Domains (rolleroos)
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500 uppercase tracking-wide">
+                <span>Live Domains (rolleroos)</span>
+                <div className="flex items-center gap-3 normal-case tracking-normal">
+                  <a
+                    href="https://console.firebase.google.com/project/rolleroos/hosting/sites"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-blue-700 hover:text-blue-800"
+                  >
+                    <span>Hosting</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={`https://console.firebase.google.com/project/${activeAuthProjectId}/authentication/settings`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-blue-700 hover:text-blue-800"
+                  >
+                    <span>Authorized Domains</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
+              {activeAuthProjectId !== 'rolleroos' && (
+                <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 leading-relaxed">
+                  Runtime Auth &amp; Firestore currently point to{' '}
+                  <span className="font-mono font-semibold">{activeAuthProjectId}</span>, while
+                  Hosting targets live in <span className="font-mono font-semibold">rolleroos</span>.
+                  Add every custom domain under Authorized Domains in{' '}
+                  <span className="font-mono font-semibold">{activeAuthProjectId}</span> (or set{' '}
+                  <span className="font-mono">FIREBASE_CONFIG_ROLLEROOS</span> in GitHub Secrets).
+                </p>
+              )}
               <div className="divide-y divide-slate-200 border border-slate-200 rounded-md">
                 {HOSTING_SITES.map((site) => (
                   <a

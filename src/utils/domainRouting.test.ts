@@ -115,4 +115,8 @@ test('isRollereoCustomDomain, page helpers, and 5-site rolleroos registry cover 
     getProjectDomainConfigForPage('rollero-news').hostname,
     'rolleromagazine.rolleroassets.com'
   );
+
+  assert.equal(resolveDomainContext('davi-ecosystem.rolleroassets.com', '').routeId, 'davi-ecosystem');
+  assert.equal(resolveDomainContext('rollero-os.rolleroassets.com.', '').routeId, 'rollero-os');
+  assert.equal(resolveDomainContext('rollero-magazine.rolleroassets.com', '').routeId, 'rollero-news');
 });

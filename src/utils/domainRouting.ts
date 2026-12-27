@@ -124,8 +124,10 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
     hostname: 'rolleromagazine.rolleroassets.com',
     aliases: [
       'rolleromagazine.rolleroassets.com',
+      'rollero-magazine.rolleroassets.com',
       'magazine.rolleroassets.com',
       'rolleronews.rolleroassets.com',
+      'rollero-news.rolleroassets.com',
       'rollero-magazine.web.app',
       'rollero-magazine.firebaseapp.com',
     ],
@@ -147,7 +149,9 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
     hostname: 'daviecosystem.rolleroassets.com',
     aliases: [
       'daviportfolioecosystem.rolleroassets.com',
+      'davi-portfolio-ecosystem.rolleroassets.com',
       'daviecosystem.rolleroassets.com',
+      'davi-ecosystem.rolleroassets.com',
       'davi.rolleroassets.com',
       'davi-portfolio-ecosystem.web.app',
       'davi-portfolio-ecosystem.firebaseapp.com',
@@ -215,6 +219,7 @@ export const PROJECT_DOMAIN_CONFIGS: Record<DomainRouteId, ProjectDomainConfig> 
     hostname: 'rolleroos.rolleroassets.com',
     aliases: [
       'rolleroos.rolleroassets.com',
+      'rollero-os.rolleroassets.com',
       'os.rolleroassets.com',
       'portal.rolleroassets.com',
       'rolleroos.web.app',
@@ -289,7 +294,7 @@ const PATH_SEGMENT_TO_PAGE: Record<string, MarketingPageId> = {
 };
 
 export function normalizeHostname(hostname?: string | null): string {
-  return (hostname ?? '').trim().toLowerCase().replace(/:\d+$/, '');
+  return (hostname ?? '').trim().toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '');
 }
 
 export function isRollereoCustomDomain(hostname?: string | null): boolean {
@@ -427,7 +432,7 @@ export function resolveDomainContext(
     };
   }
 
-  if (cleanHost.startsWith('rolleroos.')) {
+  if (cleanHost.startsWith('rolleroos.') || cleanHost.startsWith('rollero-os.')) {
     const config = PROJECT_DOMAIN_CONFIGS['rollero-os'];
     return {
       routeId: 'rollero-os',

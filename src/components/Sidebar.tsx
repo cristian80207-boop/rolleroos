@@ -55,7 +55,7 @@ const NAV_GROUPS: {
     items: [
       { id: 'overview', label: 'My Role Dashboard', icon: Activity },
       { id: 'portfolio', label: 'All Projects', icon: Building2 },
-      { id: 'client-onboarding', label: 'Onboarding & Testers', icon: Users },
+      { id: 'client-onboarding', label: 'Clients & Test Accounts', icon: Users },
     ],
   },
   {

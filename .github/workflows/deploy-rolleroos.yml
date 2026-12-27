@@ -38,10 +38,16 @@ jobs:
           APP_CONFIG: ${{ secrets.FIREBASE_CONFIG_ROLLEROOS }}
         run: |
           if [ -n "$APP_CONFIG" ]; then
-            printf '%s' "$APP_CONFIG" > firebase-applet-config.json
-            echo "Applied custom FIREBASE_CONFIG_ROLLEROOS to firebase-applet-config.json"
+            printf '%s' "$APP_CONFIG" > "${{ runner.temp }}/firebase-applet-config.json"
+            node -e "const fs = require('fs'); const cfg = JSON.parse(fs.readFileSync(process.argv[1], 'utf8')); if (!cfg.projectId || !cfg.apiKey) { throw new Error('Config JSON must include projectId and apiKey.'); }" "${{ runner.temp }}/firebase-applet-config.json"
+            cp "${{ runner.temp }}/firebase-applet-config.json" firebase-applet-config.json
+            rm -f "${{ runner.temp }}/firebase-applet-config.json"
+            echo "Applied validated FIREBASE_CONFIG_ROLLEROOS to firebase-applet-config.json"
           else
-            echo "FIREBASE_CONFIG_ROLLEROOS not set; building with repository firebase-applet-config.json"
+            REPO_PROJECT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('firebase-applet-config.json','utf8')).projectId || '')")
+            if [ "$REPO_PROJECT" != "rolleroos" ]; then
+              echo "::warning::FIREBASE_CONFIG_ROLLEROOS is not set; hosting deploys to rolleroos while the built app connects Auth/Firestore to '$REPO_PROJECT'. Ensure all custom domains are added to Authentication -> Settings -> Authorized domains in '$REPO_PROJECT', or set FIREBASE_CONFIG_ROLLEROOS to your rolleroos web config."
+            fi
           fi
 
       - name: Install dependencies & build app
